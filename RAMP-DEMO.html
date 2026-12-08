@@ -357,6 +357,23 @@
       body.lightweight-ui #OBNIZ_OUTPUT .btn.btn-primary:active{ background:#0062cc; border-color:#005cbf; }
 
       /* ============================================================
+         ★追加【標準UI(p=0)操作パネルのランプ連動色・仮版】: △パネル(p=1)の
+         --panel-mainと同様、標準UI(p=0)側の操作ボタンもランプ番号(RN)に
+         合わせて色を変える。本物のobniz-parts-kits/Bootstrapは既定で
+         青(#007bff)固定のボタンを出すため、ここで上書きする。
+         実際のクラス名(btn-primary等)に依存せず、下の@media対策と同じ
+         "#OBNIZ_OUTPUT button"という汎用セレクタで確実に対象を捉える。
+         obniz-parts-kits側はインラインstyleで一部装飾を指定してくるため、
+         !importantで上書きする(下の@media対策と同じ理由)。
+         body.lightweight-ui(p=1)側は--panel-mainで別途対応済みのため、
+         ここでは対象外にする(:not(.lightweight-ui)でスコープ)。
+         ============================================================ */
+      body:not(.lightweight-ui) #OBNIZ_OUTPUT button{
+        background-color: var(--ramp-color, #007bff) !important;
+        border-color: var(--ramp-color, #007bff) !important;
+      }
+
+      /* ============================================================
          ★追加【p=0・スマホ幅対策】: 標準UI(p=0)は本物のobniz-parts-kits
          (ボタンfont-size:30px固定・折り返し無し)をそのまま使っているため、
          スマホ等の狭い画面では文字がボタン枠からはみ出して見切れていた
